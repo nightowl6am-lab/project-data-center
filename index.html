@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salle 03:12 — santé et sécurité au travail dans un datacenter</title>
+<meta name="description" content="Support interactif pour un exposé de 10 minutes sur la santé et la sécurité au travail dans une entreprise qui exploite un datacenter.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="rail" aria-label="Sections">
+  <button data-goto="0" aria-current="true">01</button>
+  <button data-goto="1">02</button>
+  <button data-goto="2">03</button>
+  <button data-goto="3">04</button>
+  <button data-goto="4">05</button>
+  <button data-goto="5">06</button>
+  <button data-goto="6">07</button>
+  <button data-goto="7">08</button>
+</nav>
+
+<main class="deck" id="deck">
+
+  <!-- ================================================== 01 · ACCROCHE -->
+  <section class="slide" data-chapter="Annonce · 1 / 8" data-active="true">
+    <div class="hero">
+      <div class="hero-main">
+        <p class="label">Salle informatique · astreinte de nuit</p>
+        <p class="clock">03<em>:</em>12</p>
+        <hr class="rule rule--hot">
+        <p class="hero-line">
+          Il coupe le disjoncteur qu'il croit être le bon, il ouvre la baie —
+          la barre est toujours sous tension. Personne ne l'entend.
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <p class="subject">
+          Santé et sécurité au travail dans une entreprise qui exploite un datacenter
+        </p>
+        <dl class="mini">
+          <div><dt>Effectif</dt><dd>10 personnes</dd></div>
+          <div><dt>Sur site, la nuit</dt><dd class="hazard">1</dd></div>
+          <div><dt>Disponibilité promise</dt><dd>99,99 %</dd></div>
+        </dl>
+        <p class="hero-note">
+          Les risques réels du métier, la loi tunisienne qui les encadre, et ce qui
+          protège celui qui travaille seul.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================================================== 02 · ENTREPRISE -->
+  <section class="slide" data-chapter="L'entreprise · 2 / 8">
+    <div class="spec">
+      <div>
+        <p class="label">Fiche site</p>
+        <h2 style="margin:.7rem 0 1.4rem">Colocation de baies</h2>
+        <p class="muted" style="font-size:.94rem">
+          Elle loue des baies et des salles à des clients qui y installent leurs propres
+          serveurs, et assure ce qui ne peut pas s'arrêter.
+        </p>
+      </div>
+
+      <div>
+        <dl class="dl">
+          <div><dt>Activité</dt><dd>Colocation de baies + hébergement infogéré</dd></div>
+          <div><dt>Ce qu'elle vend</dt><dd>Électricité, froid, connectivité, sécurité — <b>24 h/24</b></dd></div>
+          <div><dt>Locaux</dt><dd>Salle informatique · salle électrique · salle batteries · groupe de secours</dd></div>
+          <div><dt>Effectif</dt><dd><b>10 personnes</b> environ</dd></div>
+          <div><dt>Astreinte</dt><dd>2 en rotation, <b>1 seule sur site la nuit</b></dd></div>
+          <div><dt>Clients</dt><dd>Entreprises dont l'activité ne peut pas s'arrêter</dd></div>
+        </dl>
+        <p class="fiction">
+          Fiction assumée : ce n'est pas une marque réelle, c'est une entreprise type.<br>
+          Ce qui n'est pas une fiction, c'est le métier, les risques, et la loi citée.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== 03 · RISQUES -->
+  <section class="slide" data-chapter="Risques · 3 / 8">
+    <div class="risk-layout">
+      <div>
+        <p class="label">Trois risques</p>
+        <h2 style="margin:.7rem 0 1.2rem">Ce qui peut l'atteindre</h2>
+
+        <div class="risk-list" role="group" aria-label="Les trois risques">
+          <button class="risk-item" data-risk="elec" aria-pressed="true">
+            <span class="n">01</span>
+            <span class="t">Électrique</span>
+            <span class="s">permanent</span>
+          </button>
+          <button class="risk-item" data-risk="fire" aria-pressed="false">
+            <span class="n">02</span>
+            <span class="t">Incendie</span>
+            <span class="s">piège du gaz</span>
+          </button>
+          <button class="risk-item" data-risk="lone" aria-pressed="false">
+            <span class="n">03</span>
+            <span class="t">Travail isolé</span>
+            <span class="s">organisation</span>
+          </button>
+        </div>
+
+        <div class="risk-detail" id="riskDetail" aria-live="polite"></div>
+      </div>
+
+      <div>
+        <div class="scene" id="scene" aria-label="Vue schématique de la salle : trois baies, dont une batterie">
+          <div class="scene-stage" id="stage"></div>
+        </div>
+        <p class="scene-cap">Vue schématique — les repères 1 · 2 · 3 situent les trois risques</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== 04 · CONSIGNATION -->
+  <section class="slide" data-chapter="Consignation · 4 / 8">
+    <div class="consign">
+      <div>
+        <p class="label">Procédure</p>
+        <h2 style="margin:.7rem 0 .6rem">Consigner, dans l'ordre</h2>
+        <p class="muted" style="font-size:.92rem;max-width:42ch">
+          Cinq gestes. L'ordre n'est pas décoratif : c'est lui qui protège.
+          Clique dans l'ordre que tu ferais sur le terrain.
+        </p>
+
+        <ul class="steps" id="steps">
+          <li><button class="step" data-step="intervenir"><span class="idx">A</span><span>Intervenir sur la baie</span></button></li>
+          <li><button class="step" data-step="vat"><span class="idx">B</span><span>Vérifier l'absence de tension</span></button></li>
+          <li><button class="step" data-step="etiqueter"><span class="idx">C</span><span>Poser l'étiquette</span></button></li>
+          <li><button class="step" data-step="couper"><span class="idx">D</span><span>Couper le disjoncteur</span></button></li>
+          <li><button class="step" data-step="condamner"><span class="idx">E</span><span>Condamner avec un cadenas</span></button></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <p class="label" style="margin-bottom:.8rem">Banc d'essai</p>
+        <div class="rackvis" id="rackvis" data-state="hot">
+          <div class="bars" id="bars"></div>
+          <span class="vtag" id="vtag">230 V · sous tension</span>
+        </div>
+
+        <div class="readout">
+          <div><span class="k">Étape</span><span class="v" id="stepCount">0 / 5</span></div>
+          <div><span class="k">État</span><span class="v" id="stateTxt">sous tension</span></div>
+        </div>
+
+        <ul class="log" id="log" aria-live="polite">
+          <li class="hint">En attente du premier geste.</li>
+        </ul>
+        <button class="reset" id="reset" type="button">Réinitialiser la procédure</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== 05 · LE GAZ -->
+  <section class="slide" data-chapter="Incendie · 5 / 8">
+    <div class="gas">
+      <div>
+        <p class="label">Moyen d'extinction</p>
+        <h2 style="margin:.7rem 0 .6rem">Quel gaz dans la salle ?</h2>
+        <p class="muted" style="font-size:.92rem;max-width:40ch">
+          Le réflexe, c'est le CO2. Or la salle est occupée par intermittence —
+          un technicien peut y entrer pendant ou juste après le déclenchement.
+        </p>
+
+        <div class="choice" role="group" aria-label="Choix du gaz extincteur">
+          <button data-gas="co2" aria-pressed="false">
+            <span class="g">CO<sub>2</sub></span>
+            <span class="h">asphyxiant</span>
+          </button>
+          <button data-gas="fm200" aria-pressed="false">
+            <span class="g">FM-200</span>
+            <span class="h">compatible présence</span>
+          </button>
+        </div>
+
+        <p class="verdict" id="gasVerdict">
+          Choisis un gaz pour voir ce qui arrive au technicien qui entre dans la salle.
+        </p>
+      </div>
+
+      <div>
+        <div class="room" id="room" data-gas="none">
+          <div class="gascloud"></div>
+          <div class="person">
+            <i class="head"></i><i class="body"></i>
+            <i class="armL"></i><i class="armR"></i>
+            <i class="legL"></i><i class="legR"></i>
+          </div>
+        </div>
+
+        <div class="gauge">
+          <div class="track"><div class="fill" id="gasFill"></div></div>
+          <div class="meta">
+            <span>concentration dans la salle</span>
+            <span id="gasPct">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== 06 · ISOLEMENT -->
+  <section class="slide" data-chapter="Travail isolé · 6 / 8">
+    <div class="iso">
+      <div>
+        <p class="label">Délai avant découverte</p>
+        <h2 style="margin:.7rem 0 .8rem">S'il ne peut pas appeler</h2>
+        <p class="muted" style="font-size:.92rem;max-width:52ch">
+          Le risque n'est pas la machine : c'est le délai. Chaque minute sans alerte
+          est une minute sans secours. Change les deux paramètres.
+        </p>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="axis"></div>
+        <div class="gap-bar" id="gapBar"></div>
+        <div class="event" id="evAccident">
+          <span class="cap">accident</span>
+          <span class="dot"></span>
+        </div>
+        <div class="event discover" id="evDiscover">
+          <span class="cap">découverte</span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <span class="label">Astreinte sur site</span>
+          <div class="switch" role="group" aria-label="Personnes en astreinte">
+            <button data-people="1" aria-pressed="true">1 personne</button>
+            <button data-people="2" aria-pressed="false">2 personnes</button>
+          </div>
+        </div>
+        <div class="control">
+          <span class="label">Dispositif d'alerte</span>
+          <div class="switch" role="group" aria-label="Dispositif d'alerte">
+            <button data-pti="0" aria-pressed="true">aucun</button>
+            <button data-pti="1" aria-pressed="false">PTI (homme mort)</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="verdict-line" id="isoVerdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== 07 · LA LOI -->
+  <section class="slide" data-chapter="Responsabilité · 7 / 8">
+    <div class="law">
+      <div>
+        <p class="label">Responsabilité</p>
+        <h2 style="margin:.7rem 0 1.4rem">Le chef d'entreprise<br>répond de leur sécurité</h2>
+        <p class="muted" style="font-size:.94rem">
+          C'est le principe posé par l'article 152 du code du travail tunisien.
+          Il ne se délègue pas à l'équipe d'astreinte.
+        </p>
+        <span class="art" style="font-family:'JBM',monospace;font-size:.63rem;color:#5b626c;display:block;margin-top:.9rem">
+          Code du travail · art. 152 — source ISST
+        </span>
+      </div>
+
+      <div style="display:grid;gap:1.6rem">
+        <div class="deadline">
+          <span class="who">La victime — ou un collègue présent</span>
+          <p class="num">48 h<small>ouvrables · informe l'employeur</small></p>
+          <p>Dans la journée, ou au plus tard dans les 48 heures ouvrables.</p>
+          <span class="art">Loi n° 94-28 · art. 62</span>
+        </div>
+
+        <div class="deadline">
+          <span class="who">L'employeur</span>
+          <p class="num">3 jours<small>ouvrables · déclaration officielle</small></p>
+          <p>En trois exemplaires : CNSS, police ou garde nationale, inspection du travail.</p>
+          <span class="art">Loi n° 94-28 · art. 63</span>
+        </div>
+      </div>
+
+      <p class="warn">
+        <b>Ne pas inverser les deux délais.</b> 48 heures, c'est la victime qui informe.
+        3 jours ouvrables, c'est l'employeur qui déclare. Confondre les deux, c'est la
+        question piège classique — et un accident mal déclaré.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================================== 08 · CONCLUSION -->
+  <section class="slide" data-chapter="Recommandation · 8 / 8">
+    <div class="close">
+      <p class="label">Retour à 03:12</p>
+
+      <p class="statement" style="max-width:26ch">
+        Ce n'est pas l'équipement qui a manqué.
+      </p>
+
+      <p class="muted" style="max-width:48ch;font-size:.98rem">
+        L'équipement était certifié. Ce qui manquait : une consignation verrouillée avec
+        vérification, un binôme, un secouriste dans l'astreinte, un plan de travail isolé.
+      </p>
+
+      <div class="rec">
+        <p>
+          Toute intervention en salle électrique ou batteries, y compris la nuit,
+          se fait à deux — et chaque équipe d'astreinte compte au moins un secouriste.
+        </p>
+      </div>
+
+      <div class="foot-meta">
+        <span>Module SS · Santé et sécurité au travail</span>
+        <span>Hamza Bin Ramadan · BTS TSMM 326</span>
+        <span>04 / 12 / 2026</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="pager">
+  <button id="prev" aria-label="Section précédente">←</button>
+  <span class="count" id="count">01 / 08</span>
+  <button id="next" aria-label="Section suivante">→</button>
+</div>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
