@@ -39,8 +39,8 @@
   --dim: #6d747d;
 
   /* Sémantique uniquement. */
-  --danger: #c8493c;
-  --danger-dim: rgba(200, 73, 60, 0.13);
+  --danger: #b23b32;
+  --danger-dim: rgba(178, 59, 50, 0.13);
   --safe: #3c9a78;
   --safe-dim: rgba(60, 154, 120, 0.12);
 
@@ -387,7 +387,7 @@ p { margin: 0; font-size: 1rem; line-height: 1.62; text-wrap: pretty; }
 .risk-detail p { font-size: 0.9rem; line-height: 1.62; color: var(--muted); max-width: 44ch; }
 .risk-detail .ref {
   font-family: "JBM", monospace;
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   line-height: 1.7;
   color: var(--dim);
   letter-spacing: 0.03em;
@@ -556,32 +556,32 @@ p { margin: 0; font-size: 1rem; line-height: 1.62; text-wrap: pretty; }
 }
 
 .rack-volt {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   align-content: center;
-  justify-items: start;
-  gap: 0.15rem;
+  align-items: baseline;
+  gap: 0 0.32rem;
   font-family: "JBM", monospace;
 }
 .volt-num {
-  font-size: 2.1rem;
+  font-size: 2.2rem;
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--danger);
   transition: color 400ms;
 }
 .volt-unit {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--dim);
-  position: absolute;
-  margin-left: 2.9rem;
   transition: color 400ms;
 }
 .volt-cap {
-  font-size: 0.58rem;
+  flex-basis: 100%;
+  font-size: 0.56rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dim);
-  margin-top: 0.35rem;
+  margin-top: 0.5rem;
 }
 
 .rack[data-state="hot"] .rack-slots i:nth-child(odd) { background: #3a201d; }
@@ -767,26 +767,99 @@ p { margin: 0; font-size: 1rem; line-height: 1.62; text-wrap: pretty; }
   transition: opacity 1100ms ease, transform 1400ms var(--ease);
   transform: scale(0.92);
   background:
-    radial-gradient(58% 44% at 32% 74%, rgba(150, 160, 175, 0.30), transparent 70%),
-    radial-gradient(46% 38% at 62% 82%, rgba(130, 142, 158, 0.26), transparent 72%),
-    radial-gradient(40% 30% at 46% 60%, rgba(120, 130, 145, 0.22), transparent 74%);
+    radial-gradient(58% 44% at 32% 74%, rgba(158, 168, 182, 0.46), transparent 70%),
+    radial-gradient(46% 38% at 62% 82%, rgba(138, 150, 166, 0.40), transparent 72%),
+    radial-gradient(40% 30% at 46% 60%, rgba(126, 136, 152, 0.34), transparent 74%);
 }
-.room[data-gas="co2"] .cloud { opacity: 1; transform: scale(1); }
+.room[data-gas="co2"] .cloud {
+  opacity: 1;
+  transform: scale(1);
+  animation: cloudBreath 7s ease-in-out infinite alternate;
+}
 .room[data-gas="fm200"] .cloud {
   opacity: 1;
   transform: scale(1);
+  animation: cloudBreath 9s ease-in-out infinite alternate;
   background:
-    radial-gradient(56% 42% at 34% 72%, rgba(96, 150, 132, 0.20), transparent 72%),
-    radial-gradient(44% 34% at 60% 80%, rgba(90, 140, 124, 0.16), transparent 74%);
+    radial-gradient(56% 42% at 34% 72%, rgba(96, 150, 132, 0.28), transparent 72%),
+    radial-gradient(44% 34% at 60% 80%, rgba(90, 140, 124, 0.22), transparent 74%);
+}
+@keyframes cloudBreath {
+  from { transform: scale(0.97) translateY(5px); }
+  to   { transform: scale(1.05) translateY(-5px); }
 }
 
-.gauge { display: grid; gap: 0.45rem; }
-.gauge .track { height: 4px; background: var(--line); position: relative; overflow: hidden; }
+/* armoire de fond : donne l'échelle et la profondeur */
+.rack-bg {
+  position: absolute;
+  left: 5%; bottom: 22%;
+  width: 17%; height: 40%;
+  border: 1px solid #2a313a;
+  background: linear-gradient(180deg, #171b21, #0e1115);
+}
+.rack-bg::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: repeating-linear-gradient(to bottom, #1c2229 0 6px, #12161b 6px 10px);
+  opacity: 0.9;
+}
+.rack-bg::after {
+  content: "";
+  position: absolute;
+  right: 5px; top: 12px;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: #68d6a8;
+  box-shadow: 0 9px 0 #68d6a8, 0 18px 0 #ebaa50, 0 27px 0 #68d6a8;
+  opacity: 0.9;
+}
+
+.exit {
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  font-family: "JBM", monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: #79d3ac;
+  background: rgba(10, 11, 13, 0.75);
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+.gauge { display: grid; gap: 0.5rem; }
+.gauge .track {
+  height: 6px;
+  background: var(--line);
+  position: relative;
+  overflow: visible;
+}
 .gauge .fill {
   position: absolute; inset: 0 auto 0 0;
+  height: 100%;
   width: 0;
   background: var(--danger);
   transition: width 900ms var(--ease), background 400ms;
+}
+.gauge .mark {
+  position: absolute;
+  left: 25%;
+  top: -4px; bottom: -4px;
+  width: 1px;
+  background: var(--muted);
+  opacity: 0.8;
+}
+.gauge .mark::after {
+  content: "10 %";
+  position: absolute;
+  left: 4px;
+  top: -13px;
+  font-family: "JBM", monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  white-space: nowrap;
 }
 .gauge .meta {
   display: flex; justify-content: space-between;

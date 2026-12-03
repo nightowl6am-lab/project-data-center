@@ -101,8 +101,8 @@
 
   var PIN_ANCHORS = {
     elec: [-170, 172, -72],
-    fire: [80, 132, -16],
-    lone: [-62, 34, -118]
+    fire: [58, 126, -20],
+    lone: [-62, 54, -150]
   };
 
   var LIGHTS = [
@@ -738,6 +738,7 @@
   var stateTxt = document.getElementById("stateTxt");
   var rack = document.getElementById("rackvis");
   var voltNum = document.getElementById("voltNum");
+  var voltCap = document.getElementById("voltCap");
   var slots = document.getElementById("slots");
 
   for (var s = 0; s < 10; s++) slots.appendChild(document.createElement("i"));
@@ -801,19 +802,23 @@
       rack.dataset.state = "dead";
       stateTxt.textContent = STATE_LABEL.dead;
       voltNum.textContent = "0";
+      voltCap.textContent = "coupé, non vérifié";
       logLine("Attention : coupé n'est pas hors tension. Les onduleurs et condensateurs tiennent.", "bad");
     }
     if (step === "condamner") {
       rack.dataset.state = "condamne";
       stateTxt.textContent = STATE_LABEL.condamne;
+      voltCap.textContent = "cadenas posé";
     }
     if (step === "etiqueter") {
       rack.dataset.state = "etiquete";
       stateTxt.textContent = STATE_LABEL.etiquete;
+      voltCap.textContent = "étiqueté";
     }
     if (step === "vat") {
       rack.dataset.state = "safe";
       stateTxt.textContent = STATE_LABEL.safe;
+      voltCap.textContent = "vérifié";
       logLine("Absence de tension mesurée. À partir d'ici, la baie est sûre.", "good");
     }
     if (step === "intervenir") {
@@ -839,6 +844,7 @@
     rack.dataset.state = "hot";
     stateTxt.textContent = STATE_LABEL.hot;
     voltNum.textContent = "230";
+    voltCap.textContent = "sous tension";
     refresh();
   });
 
@@ -873,7 +879,7 @@
       var g = GAS[key];
       room.dataset.gas = key;
       gasButtons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      gasFill.style.width = g.pct + "%";
+      gasFill.style.width = (g.pct / 40) * 100 + "%";
       gasFill.style.background = g.color;
 
       var start = performance.now();

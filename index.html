@@ -206,6 +206,7 @@
       <div class="gas-stage rise" style="--d:.2s">
         <div class="room" id="room" data-gas="none">
           <div class="cloud"></div>
+          <div class="rack-bg" aria-hidden="true"></div>
           <div class="fig">
             <i class="head"></i>
             <i class="torso"></i>
@@ -214,11 +215,14 @@
             <i class="leg leg-l"></i>
             <i class="leg leg-r"></i>
           </div>
-          <div class="door"></div>
+          <div class="door" aria-hidden="true"><span class="exit">SORTIE</span></div>
         </div>
 
         <div class="gauge">
-          <div class="track"><div class="fill" id="gasFill"></div></div>
+          <div class="track">
+            <div class="fill" id="gasFill"></div>
+            <span class="mark" aria-hidden="true"></span>
+          </div>
           <div class="meta">
             <span class="k">concentration dans la salle</span>
             <span class="v" id="gasPct">0 %</span>
