@@ -46,6 +46,12 @@
   document.getElementById("prev").addEventListener("click", function () { go(current - 1); });
   document.getElementById("next").addEventListener("click", function () { go(current + 1); });
 
+  function reportFullscreenError(err) {
+    if (window.console && typeof window.console.warn === "function") {
+      window.console.warn("Plein écran indisponible :", err);
+    }
+  }
+
   window.addEventListener("keydown", function (e) {
     if (e.target && e.target.matches && e.target.matches("input, textarea, select")) return;
     var k = e.key;
@@ -64,9 +70,9 @@
       e.preventDefault(); go(Number(k) - 1);
     } else if (k === "f" || k === "F") {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(function () {});
+        document.documentElement.requestFullscreen().catch(reportFullscreenError);
       } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(function () {});
+        document.exitFullscreen().catch(reportFullscreenError);
       }
     }
   });
@@ -1356,13 +1362,17 @@
       gasFill.style.width = (g.pct / 40) * 100 + "%";
       gasFill.style.background = g.color;
 
-      var start = performance.now();
-      var step = function (t) {
-        var k = Math.min(1, (t - start) / 900);
-        gasPct.textContent = Math.round(g.pct * (1 - Math.pow(1 - k, 3))) + " %";
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+      if (reduceMotion.matches) {
+        gasPct.textContent = g.pct + " %";
+      } else {
+        var start = performance.now();
+        var step = function (t) {
+          var k = Math.min(1, (t - start) / 900);
+          gasPct.textContent = Math.round(g.pct * (1 - Math.pow(1 - k, 3))) + " %";
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
 
       var strong = document.createElement("strong");
       strong.textContent = g.lead;

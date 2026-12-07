@@ -46,6 +46,8 @@ ni bordure ajoutés.
 
 Détails d'état : le cadenas reste affiché pour condamné, étiqueté et sûr, l'étiquette
 pour étiqueté et sûr ; les verdicts gaz et travail isolé sont des régions live poli.
+Sous `prefers-reduced-motion`, le comptage du gaz est immédiat ; les anneaux de focus
+utilisent l'encre d'accent plus claire.
 
 Les jetons graphite/acier, la hiérarchie typographique, les cadres, le diorama de la
 section 01, l'armoire de consignation en perspective, la salle gaz, la timeline, les
