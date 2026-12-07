@@ -26,6 +26,22 @@
   <section class="slide" data-chapter="Ouverture" data-active="true">
     <div class="hero">
 
+      <div class="hero-diorama" aria-hidden="true">
+        <div class="dio-grid"></div>
+        <div class="dio-rack dio-rack-a">
+          <span class="dio-face dio-front"></span>
+          <span class="dio-face dio-side"></span>
+          <span class="dio-face dio-top"></span>
+        </div>
+        <div class="dio-rack dio-rack-b">
+          <span class="dio-face dio-front"></span>
+          <span class="dio-face dio-side"></span>
+          <span class="dio-face dio-top"></span>
+        </div>
+        <div class="dio-shadow"></div>
+        <span class="dio-tag">SALLE 03</span>
+      </div>
+
       <div class="hero-main">
         <p class="kicker rise" style="--d:.05s">Module SS · BTS TSMM 326 · 04 / 12 / 2026</p>
         <h1 class="rise" style="--d:.12s">
@@ -115,7 +131,18 @@
       <div class="scene-wrap rise" style="--d:.24s">
         <div class="scene" id="scene">
           <canvas id="sceneCanvas" role="img"
-                  aria-label="Vue en perspective de la salle : deux baies informatiques, une armoire de batteries et un groupe de secours."></canvas>
+                  aria-label="Vue en perspective de la salle : baies informatiques, armoire de batteries, groupe de secours, armoires de froid et onduleur."></canvas>
+          <div class="scene-frame" aria-hidden="true">
+            <i class="corner c-tl"></i><i class="corner c-tr"></i>
+            <i class="corner c-bl"></i><i class="corner c-br"></i>
+            <span class="scene-plate">SALLE 03 · PERSPECTIVE</span>
+            <span class="scene-legend"><i></i>cible <b></b> risques</span>
+          </div>
+          <div class="scene-hud" aria-hidden="true">
+            <span class="hud-k">Cible</span>
+            <strong id="sceneHudName">BAIE A</strong>
+            <span class="hud-meta" id="sceneHudMeta">risque électrique</span>
+          </div>
           <div class="pins" id="pins"></div>
         </div>
       </div>
@@ -145,15 +172,19 @@
 
       <div class="panel rise" style="--d:.2s">
         <div class="rack" id="rackvis" data-state="hot">
-          <div class="rack-body">
-            <div class="rack-slots" id="slots"></div>
-            <div class="rack-lock" id="rackLock" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
-                <rect x="5" y="11" width="14" height="9" rx="1.5"/>
-                <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-              </svg>
+          <div class="rack-stage">
+            <div class="rack-side" aria-hidden="true"></div>
+            <div class="rack-body">
+              <div class="rack-slots" id="slots"></div>
+              <div class="rack-lock" id="rackLock" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="5" y="11" width="14" height="9" rx="1.5"/>
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                </svg>
+              </div>
+              <div class="rack-tag" id="rackTag" aria-hidden="true">NE PAS MANŒUVRER</div>
             </div>
-            <div class="rack-tag" id="rackTag" aria-hidden="true">NE PAS MANŒUVRER</div>
+            <div class="rack-floor" aria-hidden="true"></div>
           </div>
           <div class="rack-volt">
             <span class="volt-num" id="voltNum">230</span><span class="volt-unit">V</span>
@@ -198,15 +229,18 @@
           </button>
         </div>
 
-        <p class="verdict" id="gasVerdict">
+        <p class="verdict" id="gasVerdict" aria-live="polite">
           Deux gaz, deux issues pour la même personne.
         </p>
       </div>
 
       <div class="gas-stage rise" style="--d:.2s">
         <div class="room" id="room" data-gas="none">
+          <div class="room-light" aria-hidden="true"></div>
           <div class="cloud"></div>
+          <div class="rack-bg rack-bg-2" aria-hidden="true"></div>
           <div class="rack-bg" aria-hidden="true"></div>
+          <div class="fig-shadow" aria-hidden="true"></div>
           <div class="fig">
             <i class="head"></i>
             <i class="torso"></i>
@@ -249,6 +283,7 @@
         <div class="axis"></div>
         <div class="gap-bar" id="gapBar"></div>
         <div class="gap-label" id="gapLabel">2 h 48</div>
+        <div class="scan" aria-hidden="true"></div>
         <div class="event" id="evAccident">
           <span class="cap">accident</span>
           <span class="dot"></span>
@@ -276,7 +311,7 @@
         </div>
       </div>
 
-      <p class="verdict-line rise" style="--d:.36s" id="isoVerdict"></p>
+      <p class="verdict-line rise" style="--d:.36s" id="isoVerdict" aria-live="polite"></p>
 
     </div>
   </section>
